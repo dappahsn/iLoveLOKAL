@@ -4,6 +4,7 @@ mod compressor;
 mod doc_convert;
 mod icon_gen;
 mod image_ops;
+mod pdf_layout;
 mod pdf_ops;
 mod tools;
 mod win_native;

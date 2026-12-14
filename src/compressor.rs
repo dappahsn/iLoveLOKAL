@@ -617,7 +617,7 @@ fn paeth_predictor(a: u8, b: u8, c: u8) -> u8 {
 }
 
 /// Undo PNG scanline filter rows (`0=None, 1=Sub, 2=Up, 3=Avg, 4=Paeth`) if `decompressed_content` left the filter bytes in place.
-fn undo_png_scanline_filters(
+pub(crate) fn undo_png_scanline_filters(
     raw: &[u8],
     width: usize,
     height: usize,
@@ -695,7 +695,7 @@ fn deflate_zlib_optimal(uncompressed: &[u8], use_zopfli: bool) -> Result<Vec<u8>
     enc.finish().map_err(|e| format!("Gagal finalisasi Zlib: {e}"))
 }
 
-fn decode_pdf_image_xobject(doc: &Document, stream: &Stream) -> Option<(DynamicImage, bool)> {
+pub(crate) fn decode_pdf_image_xobject(doc: &Document, stream: &Stream) -> Option<(DynamicImage, bool)> {
     let dict = &stream.dict;
     if matches!(dict.get(b"ImageMask"), Ok(Object::Boolean(true))) || dict.has(b"Mask") {
         return None;

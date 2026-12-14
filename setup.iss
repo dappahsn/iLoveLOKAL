@@ -1,8 +1,8 @@
-; Skrip Installer Inno Setup untuk iLoveLOKAL v2.1.0
+; Skrip Installer Inno Setup untuk iLoveLOKAL v2.2.0
 ; Dilengkapi Zero-Trace Uninstaller (menghapus seluruh file, cache, shortcut, & registri hingga bersih 100%)
 
 #define MyAppName "iLoveLOKAL"
-#define MyAppVersion "2.1.0"
+#define MyAppVersion "2.2.0"
 #define MyAppPublisher "Muhammad Daffa Husen"
 #define MyAppURL "https://github.com/dappahsn/iLoveLOKAL"
 #define MyAppExeName "iLoveLOKAL.exe"

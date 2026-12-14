@@ -27,8 +27,10 @@
 
 Mengunggah KTP, kontrak bisnis, laporan keuangan, ijazah, atau foto pribadi ke situs PDF/gambar online berisiko terhadap kebocoran data. **iLoveLOKAL** menggabungkan seluruh kemudahan **iLovePDF + iLoveIMG** ke dalam satu aplikasi desktop Windows yang berjalan **100% secara lokal (offline)**:
 
-- **37 Alat PDF, Dokumen Office, & Gambar dalam 1 Aplikasi**: Gabung, pisah, kompres, konversi dua arah (`PDF ↔ Word / PowerPoint / Excel / JPG / Markdown`), OCR offline, tanda tangan kanvas langsung, enkripsi password 128-bit, hingga editor & konverter gambar lengkap.
-- **100% Native Rust (`eframe` / `egui`)**: Biner tunggal ringan (~8 MB) tanpa WebView, tanpa Electron, tanpa server lokal, dan tanpa telemetri.
+- **37 Alat PDF, Dokumen Office, & Gambar dalam 1 Aplikasi**: Gabung, pisah, kompres, konversi dua arah presisi tinggi (`PDF ↔ Word / PowerPoint / Excel / HTML / Markdown`), OCR offline, tanda tangan kanvas langsung, enkripsi password 128-bit, hingga editor & konverter gambar lengkap.
+- **Konversi Dua Arah Presisi Penuh (`v2.2.0`)**: Mempertahankan **font asli, ukuran huruf, warna teks & latar RGB, judul (*Heading 1*), subjudul (*Heading 2*), tabel beserta kolom & border, serta gambar tertanam** saat mengonversi `PDF ↔ Word (.docx)`, `PDF ↔ PowerPoint (.pptx)`, `PDF ↔ Excel (.xlsx)`, dan `HTML/Markdown ↔ PDF`.
+- **Mesin Kompresi Multi-Pass Generasi Terbaru (`v2.1.0+`)**: Mendukung kuantisasi perseptual PNG setara TinyPNG (`imagequant`), JPEG 4:2:0 * progressive optimized Huffman*, Zopfli Deflate, dan pemangkasan stream gambar PDF `/ICCBased` & PNG Predictor.
+- **100% Native Rust (`eframe` / `egui`)**: Biner tunggal ringan (~8 MB) tanpa WebView UI, tanpa Electron, tanpa server lokal, dan tanpa telemetri.
 - **Zero-Footprint & Zero-Trace Uninstaller**: Tidak menyimpan sampah di `%APPDATA%`, dan saat di-*uninstall* akan menghapus seluruh file, folder, cache, shortcut, serta entri registri hingga **100% bersih tanpa tersisa**.
 
 ---
