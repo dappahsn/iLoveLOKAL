@@ -1,6 +1,6 @@
 [package]
 name = "ilovelokal"
-version = "2.0.0"
+version = "2.1.0"
 edition = "2021"
 authors = ["Muhammad Daffa Husen <daffahusen10@gmail.com>"]
 license = "MIT"
@@ -21,7 +21,10 @@ egui = "0.31"
 rfd = "0.15"
 image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp", "ico", "bmp"] }
 webp = "0.3"
-color_quant = "1.1"
+imagequant = "4"
+jpeg-encoder = "0.6"
+flate2 = "1.0"
+zopfli = "0.8"
 png = "0.17"
 lopdf = "0.34"
 zip = { version = "2.2", default-features = false, features = ["deflate", "zstd"] }
