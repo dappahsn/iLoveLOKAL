@@ -29,8 +29,19 @@ use std::os::windows::process::CommandExt;
 const CREATE_NO_WINDOW: u32 = 0x0800_0000;
 
 static TEMP_SEQ: AtomicU64 = AtomicU64::new(1);
+static THREAD_SEQ: AtomicU64 = AtomicU64::new(1);
 
-/// RAII temporary workspace directory that is 100% wiped on drop (zero residue guarantee).
+thread_local! {
+    static CURRENT_THREAD_NUM: u64 = THREAD_SEQ.fetch_add(1, Ordering::Relaxed);
+}
+
+fn current_thread_temp_tag() -> String {
+    let tid = CURRENT_THREAD_NUM.with(|n| *n);
+    format!("_{}_t{}_", std::process::id(), tid)
+}
+
+/// RAII temporary workspace directory that is 100% wiped on drop (zero residue guarantee,
+/// including retry backoff on Windows when headless Chromium/Office helper processes release handles).
 struct ScopedTempDir {
     dir: PathBuf,
 }
@@ -38,8 +49,8 @@ struct ScopedTempDir {
 impl ScopedTempDir {
     fn new(prefix: &str) -> Result<Self, String> {
         let seq = TEMP_SEQ.fetch_add(1, Ordering::Relaxed);
-        let pid = std::process::id();
-        let dir = std::env::temp_dir().join(format!("ilovelokal_{prefix}_{pid}_{seq}"));
+        let tag = current_thread_temp_tag();
+        let dir = std::env::temp_dir().join(format!("ilovelokal_{prefix}{tag}{seq}"));
         fs::create_dir_all(&dir)
             .map_err(|e| format!("Gagal menyiapkan ruang kerja sementara: {e}"))?;
         Ok(Self { dir })
@@ -52,7 +63,16 @@ impl ScopedTempDir {
 
 impl Drop for ScopedTempDir {
     fn drop(&mut self) {
-        let _ = fs::remove_dir_all(&self.dir);
+        for attempt in 0..15 {
+            if !self.dir.exists() || fs::remove_dir_all(&self.dir).is_ok() {
+                if !self.dir.exists() {
+                    break;
+                }
+            }
+            if attempt < 14 {
+                std::thread::sleep(Duration::from_millis(65));
+            }
+        }
     }
 }
 
@@ -405,11 +425,15 @@ fn try_edge_html_to_pdf(html_content: &str, base_dir: Option<&Path>) -> Option<V
     cmd.args([
         "--headless",
         "--disable-gpu",
+        "--no-sandbox",
         "--no-first-run",
         "--no-default-browser-check",
+        "--disable-breakpad",
+        "--disable-crash-reporter",
         "--disable-extensions",
         "--disable-sync",
         "--disable-background-networking",
+        "--disable-features=Translate,OptimizationHints,MediaRouter",
         "--no-pdf-header-footer",
         &format!("--user-data-dir={}", user_data.display()),
         &format!("--print-to-pdf={}", out_pdf.display()),
@@ -3440,8 +3464,8 @@ Q
         let md_back_pdf = html_or_text_to_pdf(&md_path).unwrap();
         assert!(md_back_pdf.output_bytes.starts_with(b"%PDF"));
 
-        // 6. Verify Zero-Footprint Temp Directory Cleanup (no orphaned child `ilovelokal_*` dirs for our PID)
-        let pid_tag = format!("_{}_", std::process::id());
+        // 6. Verify Zero-Footprint Temp Directory Cleanup (no orphaned `ilovelokal_*` dirs for this thread)
+        let thread_tag = current_thread_temp_tag();
         let work_name = work.path().file_name().unwrap().to_string_lossy().to_string();
         drop(work);
         let leftover: Vec<String> = fs::read_dir(std::env::temp_dir())
@@ -3450,8 +3474,7 @@ Q
             .map(|e| e.file_name().to_string_lossy().to_string())
             .filter(|name| {
                 name.starts_with("ilovelokal_")
-                    && (name.contains(&pid_tag) || name == &work_name)
-                    && name != "ilovelokal_v2_suite_test"
+                    && (name.contains(&thread_tag) || name == &work_name)
             })
             .collect();
         assert!(

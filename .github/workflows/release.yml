@@ -29,7 +29,7 @@ jobs:
         uses: Swatinem/rust-cache@v2
 
       - name: Run unit tests
-        run: cargo test --bin iLoveLOKAL
+        run: cargo test --release --bin iLoveLOKAL
 
       - name: Build optimized iLoveLOKAL.exe
         run: cargo build --release --bin iLoveLOKAL
@@ -47,6 +47,7 @@ jobs:
           $portableDir = "installer_output\iLoveLOKAL-Portable-win64"
           New-Item -ItemType Directory -Force -Path $portableDir | Out-Null
           Copy-Item "target\release\iLoveLOKAL.exe" $portableDir
+          Copy-Item "README.md" $portableDir
           Copy-Item "LICENSE" $portableDir
           Compress-Archive -Path "$portableDir\*" -DestinationPath "installer_output\iLoveLOKAL-Portable-win64.zip" -Force
 
