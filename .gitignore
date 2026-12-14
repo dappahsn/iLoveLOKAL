@@ -1,0 +1,13 @@
+# Rust build artifacts
+/target/
+
+# Compiled installer outputs (distributed via GitHub Releases)
+/installer_output/
+
+# Editor / OS metadata
+.DS_Store
+Thumbs.db
+*.pdb
+*.swp
+.idea/
+.vscode/
