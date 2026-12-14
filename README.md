@@ -7,7 +7,7 @@
   </picture>
   <br /><br />
   <p>
-    <strong>Kompres PDF, Gambar (JPG, PNG, WebP), dan File Apa Pun — 100% Lokal &amp; Offline di Komputer Anda.</strong>
+    <strong>Suite Lengkap 37 Alat PDF &amp; Gambar — 100% Lokal &amp; Offline di Windows Tanpa Internet.</strong>
   </p>
   <p>
     <a href="https://github.com/dappahsn/iLoveLOKAL/releases/latest">
@@ -25,11 +25,11 @@
 
 ## Mengapa iLoveLOKAL?
 
-Mengunggah dokumen sensitif seperti KTP, kontrak kerja, laporan keuangan, atau foto pribadi ke situs kompresi online berisiko terhadap privasi data. **iLoveLOKAL** menghadirkan antarmuka kompresi semudah iLovePDF yang berjalan **100% secara lokal (offline)** di Windows:
+Mengunggah KTP, kontrak bisnis, laporan keuangan, ijazah, atau foto pribadi ke situs PDF/gambar online berisiko terhadap kebocoran data. **iLoveLOKAL** menggabungkan seluruh kemudahan **iLovePDF + iLoveIMG** ke dalam satu aplikasi desktop Windows yang berjalan **100% secara lokal (offline)**:
 
-- **Privasi Mutlak**: Tanpa server, tanpa internet, tanpa telemetri. Semua file diproses langsung di memori/CPU perangkat Anda.
-- **100% Native Rust (`eframe` / `egui`)**: Biner tunggal ringan (~7 MB) tanpa WebView, tanpa Electron, dan tanpa runtime tambahan.
-- **Zero-Footprint & Zero-Trace Uninstaller**: Tidak meninggalkan sampah di `%APPDATA%`, dan saat di-*uninstall* akan menghapus seluruh file, folder, cache, shortcut, serta entri registri hingga **100% bersih tanpa tersisa**.
+- **37 Alat PDF, Dokumen Office, & Gambar dalam 1 Aplikasi**: Gabung, pisah, kompres, konversi dua arah (`PDF ↔ Word / PowerPoint / Excel / JPG / Markdown`), OCR offline, tanda tangan kanvas langsung, enkripsi password 128-bit, hingga editor & konverter gambar lengkap.
+- **100% Native Rust (`eframe` / `egui`)**: Biner tunggal ringan (~8 MB) tanpa WebView, tanpa Electron, tanpa server lokal, dan tanpa telemetri.
+- **Zero-Footprint & Zero-Trace Uninstaller**: Tidak menyimpan sampah di `%APPDATA%`, dan saat di-*uninstall* akan menghapus seluruh file, folder, cache, shortcut, serta entri registri hingga **100% bersih tanpa tersisa**.
 
 ---
 
@@ -39,37 +39,37 @@ Mengunggah dokumen sensitif seperti KTP, kontrak kerja, laporan keuangan, atau f
 1. Klik untuk mengunduh langsung: **[⬇ Unduh `Setup_iLoveLOKAL.exe` (Windows 64-bit)](https://github.com/dappahsn/iLoveLOKAL/releases/latest/download/Setup_iLoveLOKAL.exe)** *(atau kunjungi halaman [Releases Terbaru](https://github.com/dappahsn/iLoveLOKAL/releases/latest))*.
 2. Jalankan **`Setup_iLoveLOKAL.exe`** hingga selesai.
    - Shortcut **iLoveLOKAL** otomatis dibuat di **Desktop** serta **Start Menu / Windows Search**.
-   - Dapat di-uninstall kapan saja melalui **Windows Settings → Installed Apps** tanpa menyisakan satu pun file atau data.
+   - Dapat di-uninstall kapan saja melalui **Windows Settings → Installed Apps** hingga bersih tanpa menyisakan data apa pun.
 
 ### Opsi 2: Versi Portable (Tanpa Install)
 Unduh **[`iLoveLOKAL-Portable-win64.zip`](https://github.com/dappahsn/iLoveLOKAL/releases/latest/download/iLoveLOKAL-Portable-win64.zip)**, ekstrak, lalu jalankan `iLoveLOKAL.exe`.
 
 ---
 
-## Kemampuan Kompresi Multi-Format
+## Daftar Lengkap 37 Fitur iLoveLOKAL
 
-| Format | Kompresi Ekstrem | Kompresi Disarankan *(Default)* | Kompresi Rendah |
-| :--- | :--- | :--- | :--- |
-| **JPG / JPEG** | Maks. `1280px` (Lanczos3), kualitas `45%` | Maks. `2048px` (Lanczos3), kualitas `75%` | Resolusi asli, kualitas `90%`, hapus EXIF |
-| **PNG** | Maks. `1280px`, kuantisasi palet 96 warna + Deflate terbaik | Maks. `2048px`, kuantisasi palet 256 warna + Deflate terbaik | Optimasi lossless / palet presisi tinggi |
-| **WebP** | Maks. `1280px`, kualitas `45%` | Maks. `2048px`, kualitas `75%` | Resolusi asli, kualitas `90%` |
-| **PDF** | Kompres ulang gambar tertanam (maks. `1000px`, JPEG `45%`) + `prune` & `compress` stream | Kompres ulang gambar tertanam (maks. `1600px`, JPEG `72%`) + `prune` & `compress` stream | Optimasi struktur & stream PDF tanpa menurunkan resolusi gambar |
-| **File Umum / Arsip** | Lossless `.zip` (`Zstandard` level 19) | Lossless `.zip` (`Zstandard` level 9) | Lossless `.zip` (`Deflate` level 6) |
-
-> Apabila Anda memilih **lebih dari 1 file** sekaligus, seluruh hasil kompresi akan digabungkan secara otomatis ke dalam satu arsip `iLoveLOKAL_Hasil.zip`.
+| Kategori | Fitur yang Tersedia (100% Offline) |
+| :--- | :--- |
+| **Atur PDF** | **Gabungkan PDF** (atur urutan kartu `◀` `▶`), **Pisahkan PDF** (semua halaman / rentang kustom / setiap *N* halaman), **Hapus Halaman**, **Ekstrak Halaman**, **Atur Urutan PDF**, **Pindai ke PDF** (filter scanner hitam-putih tajam / abu-abu / warna) |
+| **Optimalkan PDF** | **Kompres PDF** (*Ekstrem*, *Disarankan*, *Rendah*), **Perbaiki PDF** (pemulihan xref & stream), **OCR PDF** (pengenalan teks offline Windows + lapisan *searchable PDF*) |
+| **Konversi ke PDF** | **JPG / Gambar ke PDF** (A4 / Letter / Sesuai Gambar + Margin), **WORD ke PDF** (`.docx`), **POWERPOINT ke PDF** (`.pptx`), **EXCEL ke PDF** (`.xlsx` & `.csv`), **HTML / Markdown / Teks ke PDF** |
+| **Konversi dari PDF** | **PDF ke JPG / PNG / WebP** (150 / 300 DPI), **PDF ke WORD** (`.docx`), **PDF ke POWERPOINT** (`.pptx`), **PDF ke EXCEL** (`.xlsx`), **PDF ke PDF/A** (ISO 19005-1 PDF/A-1b), **PDF ke Markdown** (`.md` + ringkasan poin utama lokal) |
+| **Edit PDF** | **Putar PDF** (`90°` / `180°` / `270°`), **Tambahkan Nomor Halaman**, **Tambahkan Tanda Air (Watermark)** diagonal/horizontal, **Potong Margin PDF (Crop)** |
+| **Keamanan PDF** | **Proteksi PDF** (enkripsi password 128-bit standar), **Buka PDF Terkunci**, **Tanda Tangani PDF** (gores tanda tangan langsung di kanvas mouse atau unggah PNG), **Samarkan PDF** (redaksi forensik permanen), **Bandingkan 2 PDF** (laporan teks + *visual diff*) |
+| **Semua Alat Gambar & Arsip** | **Kompres Gambar** (JPG, PNG, WebP), **Ubah Ukuran Gambar (Resize)** (% / piksel), **Potong Gambar (Crop)** (`1:1`, `16:9`, `4:3`, `3:2`, `9:16`), **Konversi Format Gambar** (`JPG`, `PNG`, `WebP`, `BMP`, `ICO` multi-resolusi), **Putar & Cerminkan Gambar**, **Filter Foto & Watermark** (*Grayscale, Sepia, Sharpen, Brighten, Blur, Invert* + hapus EXIF), **OCR Gambar ke Teks**, **Kompres Semua File / Arsip ZIP** (`Zstandard` & `Deflate`) |
 
 ---
 
 ## Membangun dari Kode Sumber (Build from Source)
 
-Memerlukan [Rust](https://rustup.rs/) (`stable-x86_64-pc-windows-msvc`) dan Visual Studio C++ Build Tools di Windows:
+Memerlukan [Rust](https://rustup.rs/) (`stable-x86_64-pc-windows-msvc`) dan Visual Studio C++ Build Tools di Windows 10/11:
 
 ```powershell
 git clone https://github.com/dappahsn/iLoveLOKAL.git
 cd iLoveLOKAL
 
-# Uji mesin kompresi & bangun biner rilis (target\release\iLoveLOKAL.exe)
-cargo test --bin iLoveLOKAL
+# Jalankan seluruh pengujian unit & bangun biner rilis (target\release\iLoveLOKAL.exe)
+cargo test --release --bin iLoveLOKAL
 cargo build --release --bin iLoveLOKAL
 
 # (Opsional) Bangun installer Windows dengan Inno Setup 6
