@@ -36,14 +36,13 @@ Mengunggah dokumen pribadi, KTP, kontrak kerja, laporan keuangan, atau foto prib
 ## Cara Install (Untuk Pengguna Windows)
 
 ### Opsi 1: Installer Resmi Windows (Disarankan)
-1. Buka halaman **[Releases Terbaru](https://github.com/dappahsn/iLoveLOKAL/releases/latest)**.
-2. Unduh file **`Setup_iLoveLOKAL.exe`**.
-3. Jalankan **`Setup_iLoveLOKAL.exe`** hingga selesai.
+1. Klik untuk langsung mengunduh installer: **[⬇ Unduh `Setup_iLoveLOKAL.exe` (Windows 64-bit)](https://github.com/dappahsn/iLoveLOKAL/releases/latest/download/Setup_iLoveLOKAL.exe)** *(atau lihat halaman [Releases Terbaru](https://github.com/dappahsn/iLoveLOKAL/releases/latest))*.
+2. Jalankan **`Setup_iLoveLOKAL.exe`** hingga selesai.
    - Shortcut **iLoveLOKAL** akan otomatis muncul di **Desktop** dan **Start Menu / Windows Search** lengkap dengan ikon resminya.
    - Tidak memerlukan hak Administrator (mendukung instalasi *Current User* maupun *All Users*).
 
 ### Opsi 2: Versi Portable (Tanpa Install)
-Unduh **`iLoveLOKAL-Portable-win64.zip`** dari halaman **[Releases](https://github.com/dappahsn/iLoveLOKAL/releases/latest)**, ekstrak, lalu jalankan `iLoveLOKAL.exe` secara langsung.
+Unduh **[`iLoveLOKAL-Portable-win64.zip`](https://github.com/dappahsn/iLoveLOKAL/releases/latest/download/iLoveLOKAL-Portable-win64.zip)**, ekstrak, lalu jalankan `iLoveLOKAL.exe` secara langsung.
 
 ---
 
