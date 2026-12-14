@@ -1,6 +1,10 @@
 <div align="center">
   <br />
-  <img src="assets/logo_wordmark.png" alt="iLoveLOKAL Logo" width="380" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo_wordmark_dark.png" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/logo_wordmark.png" />
+    <img src="assets/logo_wordmark.png" alt="iLoveLOKAL Logo" width="380" />
+  </picture>
   <br /><br />
   <p>
     <strong>Kompres PDF, Gambar (JPG, PNG, WebP), dan File Apa Pun — 100% Lokal &amp; Offline di Komputer Anda.</strong>

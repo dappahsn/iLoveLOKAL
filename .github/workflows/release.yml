@@ -75,7 +75,16 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
+          name: "iLoveLOKAL ${{ github.ref_name }}"
           generate_release_notes: true
+          body: |
+            ## Unduh & Install iLoveLOKAL untuk Windows (x64)
+
+            - **`Setup_iLoveLOKAL.exe`** *(Disarankan)* — Installer resmi Windows lengkap dengan pembuatan shortcut otomatis di **Desktop** serta **Start Menu / Windows Search**.
+            - **`iLoveLOKAL-Portable-win64.zip`** — Versi portable tanpa instalasi (ekstrak lalu jalankan `iLoveLOKAL.exe`).
+            - **`SHA256SUMS.txt`** — Checksum SHA-256 resmi untuk memverifikasi keaslian berkas unduhan.
+
+            > **100% Lokal & Offline**: Dibangun menggunakan Rust murni (`eframe` / `egui`) tanpa koneksi internet, tanpa server, dan tanpa telemetri.
           files: |
             installer_output/Setup_iLoveLOKAL.exe
             installer_output/iLoveLOKAL-Portable-win64.zip
