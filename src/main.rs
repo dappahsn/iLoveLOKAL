@@ -508,7 +508,7 @@ impl ILoveLokalApp {
                             .show(ui, |ui| {
                                 ui.spacing_mut().item_spacing.x = 6.0;
                                 ui.label(
-                                    RichText::new("100% OFFLINE")
+                                    RichText::new(concat!("100% OFFLINE • v", env!("CARGO_PKG_VERSION")))
                                         .size(11.5)
                                         .strong()
                                         .color(TEXT_SECONDARY),
@@ -1688,11 +1688,25 @@ fn load_viewport_icon() -> Arc<egui::IconData> {
     })
 }
 
-fn main() -> eframe::Result<()> {
-    let disk_ico = Path::new("assets/app.ico");
-    if !disk_ico.exists() && Path::new("Cargo.toml").exists() {
-        let _ = icon_gen::generate_ico_file(disk_ico);
+#[cfg(target_os = "windows")]
+fn register_app_mutex() -> isize {
+    #[link(name = "kernel32")]
+    extern "system" {
+        fn CreateMutexW(
+            lp_mutex_attributes: *const core::ffi::c_void,
+            b_initial_owner: i32,
+            lp_name: *const u16,
+        ) -> isize;
     }
+    let mut wide_name: Vec<u16> = "iLoveLOKAL_AppMutex_v1".encode_utf16().collect();
+    wide_name.push(0);
+    // Keep handle alive for the process lifetime so Inno Setup detects running instances cleanly
+    unsafe { CreateMutexW(core::ptr::null(), 0, wide_name.as_ptr()) }
+}
+
+fn main() -> eframe::Result<()> {
+    #[cfg(target_os = "windows")]
+    let _mutex_guard = register_app_mutex();
 
     let viewport = egui::ViewportBuilder::default()
         .with_title("iLoveLOKAL")
@@ -1702,6 +1716,8 @@ fn main() -> eframe::Result<()> {
 
     let native_options = eframe::NativeOptions {
         viewport,
+        // Disable persistent window/storage files in %APPDATA% for zero-footprint offline operation
+        persist_window: false,
         ..Default::default()
     };
 

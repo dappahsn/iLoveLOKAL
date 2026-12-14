@@ -1,13 +1,25 @@
-# Rust build artifacts
+# Rust build outputs & caches
 /target/
+**/*.rs.bk
+*.pdb
 
-# Compiled installer outputs (distributed via GitHub Releases)
+# Installer & packaged binary outputs (published via GitHub Releases, not Git)
 /installer_output/
+*.exe
+*.msi
+*.zip
+SHA256SUMS.txt
 
-# Editor / OS metadata
+# Auto-generated Windows icon (built automatically by build.rs from assets/logo_icon.png)
+/assets/app.ico
+
+# Temporary, log, editor & OS metadata files
+*.tmp
+*.log
+*.swp
+*~
 .DS_Store
 Thumbs.db
-*.pdb
-*.swp
-.idea/
+Desktop.ini
 .vscode/
+.idea/

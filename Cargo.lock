@@ -1672,7 +1672,7 @@ dependencies = [
 
 [[package]]
 name = "ilovelokal"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
  "color_quant",
  "eframe",

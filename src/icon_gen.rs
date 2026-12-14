@@ -23,6 +23,7 @@ pub fn render_icon_256() -> RgbaImage {
 }
 
 /// Generates multi-resolution `assets/app.ico` (16x16 up to 256x256) from the official iLoveLOKAL icon.
+#[allow(dead_code)]
 pub fn generate_ico_file(output_path: &Path) -> Result<(), Box<dyn std::error::Error>> {
     if let Some(parent) = output_path.parent() {
         if !parent.as_os_str().is_empty() {

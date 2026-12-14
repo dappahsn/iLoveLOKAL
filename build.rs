@@ -23,22 +23,17 @@ fn main() {
     println!("cargo:rerun-if-changed=src/icon_gen.rs");
     println!("cargo:rerun-if-changed=assets/logo_icon.png");
     println!("cargo:rerun-if-changed=assets/logo_wordmark.png");
-    println!("cargo:rerun-if-changed=assets/app.ico");
 
     let icon_path = Path::new("assets/app.ico");
-    if !icon_path.exists()
-        || std::fs::metadata(icon_path)
-            .map(|m| m.len() == 0)
-            .unwrap_or(true)
-    {
-        icon_gen::generate_ico_file(icon_path)
-            .expect("Gagal membuat assets/app.ico pada tahap build.rs");
-    }
+    icon_gen::generate_ico_file(icon_path)
+        .expect("Gagal membuat assets/app.ico dari assets/logo_icon.png pada tahap build.rs");
 
     if std::env::var("CARGO_CFG_TARGET_OS").as_deref() == Ok("windows") {
         let mut res = winres::WindowsResource::new();
         res.set_icon("assets/app.ico");
         res.set("ProductName", "iLoveLOKAL");
+        res.set("ProductVersion", env!("CARGO_PKG_VERSION"));
+        res.set("FileVersion", env!("CARGO_PKG_VERSION"));
         res.set(
             "FileDescription",
             "iLoveLOKAL - Kompresi PDF, Gambar & Arsip 100% Offline",
@@ -47,7 +42,7 @@ fn main() {
         res.set("CompanyName", "iLoveLOKAL Open Source");
         res.set(
             "LegalCopyright",
-            "Copyright (c) 2026 iLoveLOKAL Contributors (MIT License)",
+            "Copyright (c) 2026 Muhammad Daffa Husen & iLoveLOKAL Contributors (MIT License)",
         );
 
         let rc_in_path = std::env::var_os("PATH")

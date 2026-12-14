@@ -1,8 +1,8 @@
 [package]
 name = "ilovelokal"
-version = "1.0.0"
+version = "1.1.0"
 edition = "2021"
-authors = ["Daffa Husen <daffahusen10@gmail.com>"]
+authors = ["Muhammad Daffa Husen <daffahusen10@gmail.com>"]
 license = "MIT"
 description = "iLoveLOKAL — Aplikasi desktop native Windows 100% lokal (offline) untuk mengompresi PDF, gambar (JPG, PNG, WebP), dan file apa pun."
 repository = "https://github.com/dappahsn/iLoveLOKAL"
@@ -14,10 +14,6 @@ default-run = "iLoveLOKAL"
 [[bin]]
 name = "iLoveLOKAL"
 path = "src/main.rs"
-
-[[bin]]
-name = "gen_icon"
-path = "src/bin/gen_icon.rs"
 
 [dependencies]
 eframe = "0.31"

@@ -25,39 +25,30 @@
 
 ## Mengapa iLoveLOKAL?
 
-Mengunggah dokumen pribadi, KTP, kontrak kerja, laporan keuangan, atau foto pribadi ke layanan kompresi online berisiko terhadap privasi data. **iLoveLOKAL** menghadirkan pengalaman kompresi semudah iLovePDF yang berjalan **100% secara lokal (offline)** di Windows:
+Mengunggah dokumen sensitif seperti KTP, kontrak kerja, laporan keuangan, atau foto pribadi ke situs kompresi online berisiko terhadap privasi data. **iLoveLOKAL** menghadirkan antarmuka kompresi semudah iLovePDF yang berjalan **100% secara lokal (offline)** di Windows:
 
-- **Privasi Mutlak**: Tidak ada server, tidak ada internet, tidak ada telemetri. Semua file diproses langsung di RAM/CPU komputer Anda.
-- **100% Native Rust (`eframe` / `egui`)**: Tanpa WebView, tanpa Electron, tanpa runtime Python. Biner tunggal ringan (~7 MB) yang langsung terbuka dalam hitungan milidetik.
-- **Pemrosesan Multi-Core Paralel (`rayon`)**: Kompres puluhan foto, PDF, dan dokumen sekaligus secara non-blocking.
+- **Privasi Mutlak**: Tanpa server, tanpa internet, tanpa telemetri. Semua file diproses langsung di memori/CPU perangkat Anda.
+- **100% Native Rust (`eframe` / `egui`)**: Biner tunggal ringan (~7 MB) tanpa WebView, tanpa Electron, dan tanpa runtime tambahan.
+- **Zero-Footprint & Zero-Trace Uninstaller**: Tidak meninggalkan sampah di `%APPDATA%`, dan saat di-*uninstall* akan menghapus seluruh file, folder, cache, shortcut, serta entri registri hingga **100% bersih tanpa tersisa**.
 
 ---
 
 ## Cara Install (Untuk Pengguna Windows)
 
 ### Opsi 1: Installer Resmi Windows (Disarankan)
-1. Klik untuk langsung mengunduh installer: **[⬇ Unduh `Setup_iLoveLOKAL.exe` (Windows 64-bit)](https://github.com/dappahsn/iLoveLOKAL/releases/latest/download/Setup_iLoveLOKAL.exe)** *(atau lihat halaman [Releases Terbaru](https://github.com/dappahsn/iLoveLOKAL/releases/latest))*.
+1. Klik untuk mengunduh langsung: **[⬇ Unduh `Setup_iLoveLOKAL.exe` (Windows 64-bit)](https://github.com/dappahsn/iLoveLOKAL/releases/latest/download/Setup_iLoveLOKAL.exe)** *(atau kunjungi halaman [Releases Terbaru](https://github.com/dappahsn/iLoveLOKAL/releases/latest))*.
 2. Jalankan **`Setup_iLoveLOKAL.exe`** hingga selesai.
-   - Shortcut **iLoveLOKAL** akan otomatis muncul di **Desktop** dan **Start Menu / Windows Search** lengkap dengan ikon resminya.
-   - Tidak memerlukan hak Administrator (mendukung instalasi *Current User* maupun *All Users*).
+   - Shortcut **iLoveLOKAL** otomatis dibuat di **Desktop** serta **Start Menu / Windows Search**.
+   - Dapat di-uninstall kapan saja melalui **Windows Settings → Installed Apps** tanpa menyisakan satu pun file atau data.
 
 ### Opsi 2: Versi Portable (Tanpa Install)
-Unduh **[`iLoveLOKAL-Portable-win64.zip`](https://github.com/dappahsn/iLoveLOKAL/releases/latest/download/iLoveLOKAL-Portable-win64.zip)**, ekstrak, lalu jalankan `iLoveLOKAL.exe` secara langsung.
+Unduh **[`iLoveLOKAL-Portable-win64.zip`](https://github.com/dappahsn/iLoveLOKAL/releases/latest/download/iLoveLOKAL-Portable-win64.zip)**, ekstrak, lalu jalankan `iLoveLOKAL.exe`.
 
 ---
 
-## Fitur Utama
+## Kemampuan Kompresi Multi-Format
 
-### 1. Antarmuka 3 Tahap Bergaya Modern
-- **Dropzone Awal**: Filter cepat (`KOMPRES SEMUA FILE`, `KOMPRES PDF`, `KOMPRES GAMBAR`, `KOMPRES ARSIP`), dialog file native Windows Explorer, serta dukungan *drag-and-drop* langsung ke jendela aplikasi.
-- **Workspace & Pengaturan**: Grid kartu pratinjau file dengan thumbnail gambar otomatis, badge ekstensi dokumen, tombol tambah file (`+`) dengan penghitung jumlah file, serta 3 pilihan tingkat kompresi:
-  - **Kompresi ekstrem** — *Kualitas kurang, kompresi tinggi*
-  - **Kompresi yang disarankan** — *Kualitas bagus, kompresi bagus* *(default)*
-  - **Kompresi rendah** — *Kualitas tinggi, kompresi kurang*
-- **Hasil & Statistik**: Cincin progres persentase penghematan (`XX% TERSIMPAN`), perbandingan ukuran asli vs hasil kompresi (beserta rincian per file), dan penyimpanan satu klik.
-
-### 2. Mesin Kompresi Multi-Format
-| Format | Kompresi Ekstrem | Kompresi Disarankan | Kompresi Rendah |
+| Format | Kompresi Ekstrem | Kompresi Disarankan *(Default)* | Kompresi Rendah |
 | :--- | :--- | :--- | :--- |
 | **JPG / JPEG** | Maks. `1280px` (Lanczos3), kualitas `45%` | Maks. `2048px` (Lanczos3), kualitas `75%` | Resolusi asli, kualitas `90%`, hapus EXIF |
 | **PNG** | Maks. `1280px`, kuantisasi palet 96 warna + Deflate terbaik | Maks. `2048px`, kuantisasi palet 256 warna + Deflate terbaik | Optimasi lossless / palet presisi tinggi |
@@ -65,35 +56,28 @@ Unduh **[`iLoveLOKAL-Portable-win64.zip`](https://github.com/dappahsn/iLoveLOKAL
 | **PDF** | Kompres ulang gambar tertanam (maks. `1000px`, JPEG `45%`) + `prune` & `compress` stream | Kompres ulang gambar tertanam (maks. `1600px`, JPEG `72%`) + `prune` & `compress` stream | Optimasi struktur & stream PDF tanpa menurunkan resolusi gambar |
 | **File Umum / Arsip** | Lossless `.zip` (`Zstandard` level 19) | Lossless `.zip` (`Zstandard` level 9) | Lossless `.zip` (`Deflate` level 6) |
 
-> Apabila Anda memilih **lebih dari 1 file** sekaligus, seluruh hasil kompresi akan digabungkan secara rapi ke dalam satu arsip `iLoveLOKAL_Hasil.zip`.
+> Apabila Anda memilih **lebih dari 1 file** sekaligus, seluruh hasil kompresi akan digabungkan secara otomatis ke dalam satu arsip `iLoveLOKAL_Hasil.zip`.
 
 ---
 
 ## Membangun dari Kode Sumber (Build from Source)
 
-Pastikan Anda telah memasang [Rust](https://rustup.rs/) (`stable-x86_64-pc-windows-msvc`) dan Visual Studio C++ Build Tools di Windows:
+Memerlukan [Rust](https://rustup.rs/) (`stable-x86_64-pc-windows-msvc`) dan Visual Studio C++ Build Tools di Windows:
 
 ```powershell
-# 1. Clone repositori
 git clone https://github.com/dappahsn/iLoveLOKAL.git
 cd iLoveLOKAL
 
-# 2. Jalankan pengujian unit
+# Uji mesin kompresi & bangun biner rilis (target\release\iLoveLOKAL.exe)
 cargo test --bin iLoveLOKAL
-
-# 3. Bangun executable rilis (target\release\iLoveLOKAL.exe)
 cargo build --release --bin iLoveLOKAL
 
-# 4. (Opsional) Bangun installer Windows menggunakan Inno Setup 6
+# (Opsional) Bangun installer Windows dengan Inno Setup 6
 ISCC.exe setup.iss
 ```
 
-Hasil installer akan tersedia di `installer_output\Setup_iLoveLOKAL.exe`.
-
 ---
 
-## Kontribusi & Lisensi
+## Lisensi
 
-Kontribusi sangat terbuka! Silakan baca [CONTRIBUTING.md](CONTRIBUTING.md) untuk panduan pengembangan.
-
-Didistribusikan di bawah **[MIT License](LICENSE)**. Bebas digunakan, dipelajari, dimodifikasi, dan dibagikan.
+Didistribusikan secara open source di bawah **[MIT License](LICENSE)**.
